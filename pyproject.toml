@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalci"
+version = "0.1.0"
+description = "Statistically rigorous LLM evaluation: confidence intervals, paired significance, power analysis, and a regression CI gate"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Justin" }]
+keywords = ["llm-eval", "evaluation", "statistics", "bootstrap", "confidence-intervals", "ci-gate", "ai"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.scripts]
+evalci = "evalci.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["evalci*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
